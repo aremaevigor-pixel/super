@@ -8,3 +8,241 @@
   <h1></h1>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портал Артёма | Игры и проекты</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #090d16);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #38bdf8;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #38bdf8;
+      font-size: 28px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border-color: #38bdf8;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    
+    button.action-btn {
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      cursor: pointer;
+      margin: 6px;
+      transition: 0.15s;
+    }
+    button.action-btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+    button.action-btn:active { transform: scale(0.96); }
+    
+    input {
+      padding: 11px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      width: 110px;
+      text-align: center;
+      margin-right: 6px;
+    }
+    .result-box {
+      margin-top: 16px;
+      font-weight: bold;
+      min-height: 24px;
+      color: #fbbf24;
+      font-size: 16px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+    .about-card {
+      text-align: left;
+      background: #1e293b;
+      padding: 18px;
+      border-radius: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Игровой Хаб Артёма 🎮</h1>
+    <div class="subtitle">Личный веб-проект на GitHub Pages</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('clicker', this)">⚡ Кликер</button>
+      <button class="tab-btn" onclick="openTab('rps', this)">✂️ КНБ</button>
+      <button class="tab-btn" onclick="openTab('guess', this)">🎲 Число</button>
+      <button class="tab-btn" onclick="openTab('about', this)">ℹ️ О сайте</button>
+    </div>
+
+    <!-- Игра 1: Кликер -->
+    <div id="clicker" class="section active">
+      <h3>Скоростной кликер (10 сек)</h3>
+      <div class="stats">
+        <div>Клики: <b id="clicks">0</b></div>
+        <div>Время: <b id="time">10.0</b>с</div>
+        <div>Рекорд: <b id="best">0</b></div>
+      </div>
+      <button class="action-btn" id="clickBtn" onclick="handleClick()" style="width: 100%; padding: 18px; font-size: 18px;">ЖМИ СЮДА!</button>
+      <div class="result-box" id="clickResult">Нажми кнопку, чтобы запустить таймер</div>
+    </div>
+
+    <!-- Игра 2: Камень, ножницы, бумага -->
+    <div id="rps" class="section">
+      <h3>Камень, ножницы, бумага</h3>
+      <p style="color:#94a3b8">Выбери свой ход против бота:</p>
+      <button class="action-btn" onclick="playRPS('Камень')">🪨 Камень</button>
+      <button class="action-btn" onclick="playRPS('Ножницы')">✂️ Ножницы</button>
+      <button class="action-btn" onclick="playRPS('Бумага')">📄 Бумага</button>
+      <div class="result-box" id="rpsResult"></div>
+    </div>
+
+    <!-- Игра 3: Угадай число -->
+    <div id="guess" class="section">
+      <h3>Угадай число от 1 до 20</h3>
+      <input type="number" id="guessInput" min="1" max="20" placeholder="1–20">
+      <button class="action-btn" onclick="checkGuess()">Проверить</button>
+      <div class="result-box" id="guessResult"></div>
+    </div>
+
+    <!-- Вкладка О сайте -->
+    <div id="about" class="section">
+      <div class="about-card">
+        <b>Привет! Меня зовут Артём.</b><br><br>
+        Это мой личный пет-проект, созданный для изучения веб-разработки (HTML, CSS и JavaScript). Здесь я тестирую разные идеи, мини-игры и интерфейсы.<br><br>
+        🚀 <b>В планах:</b> добавить таблицу лидеров, новые аркады и свой короткий домен!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Переключение вкладок
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Логика кликера
+    let clicks = 0, best = 0, timeLeft = 10.0, timer = null, playing = false;
+    function handleClick() {
+      if (!playing && timeLeft === 10.0) {
+        playing = true;
+        document.getElementById('clickResult').textContent = 'Погнали! Жми быстрее!';
+        timer = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          document.getElementById('time').textContent = timeLeft.toFixed(1);
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            playing = false;
+            if (clicks > best) {
+              best = clicks;
+              document.getElementById('best').textContent = best;
+            }
+            document.getElementById('clickResult').textContent = `Время вышло! Твой счёт: ${clicks} (${(clicks/10).toFixed(1)} кл/сек)`;
+            setTimeout(() => { timeLeft = 10.0; clicks = 0; document.getElementById('time').textContent = '10.0'; document.getElementById('clicks').textContent = '0'; }, 2500);
+          }
+        }, 100);
+      }
+      if (playing) {
+        clicks++;
+        document.getElementById('clicks').textContent = clicks;
+      }
+    }
+
+    // Логика КНБ
+    function playRPS(user) {
+      const choices = ['Камень', 'Ножницы', 'Бумага'];
+      const bot = choices[Math.floor(Math.random() * 3)];
+      let res = '';
+      if (user === bot) res = `Ничья! Бот тоже выбрал: ${bot}`;
+      else if (
+        (user === 'Камень' && bot === 'Ножницы') ||
+        (user === 'Ножницы' && bot === 'Бумага') ||
+        (user === 'Бумага' && bot === 'Камень')
+      ) res = `🎉 Победа! Бот выбрал: ${bot}`;
+      else res = `😢 Проигрыш! Бот выбрал: ${bot}`;
+      document.getElementById('rpsResult').textContent = res;
+    }
+
+    // Логика Угадай число
+    let secret = Math.floor(Math.random() * 20) + 1;
+    function checkGuess() {
+      const val = Number(document.getElementById('guessInput').value);
+      const res = document.getElementById('guessResult');
+      if (!val || val < 1 || val > 20) res.textContent = 'Введи число от 1 до 20!';
+      else if (val === secret) {
+        res.textContent = '🎉 Точно в цель! Я загадал новое число.';
+        secret = Math.floor(Math.random() * 20) + 1;
+      } else res.textContent = val < secret ? '📈 Моё число больше!' : '📉 Моё число меньше!';
+    }
+  </script>
+</body>
+</html>
